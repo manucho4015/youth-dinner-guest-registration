@@ -4,6 +4,7 @@ import AdminLogin from "@/components/AdminLogin";
 import GuestList from "@/components/admin/GuestList";
 import MutualPairs from "@/components/admin/MutualPairs";
 import GeneratePanel from "@/components/admin/GeneratePanel";
+import ResetEverything from "@/components/admin/ResetEverything";
 import { isAdmin } from "@/lib/auth";
 import { getAssignmentCount, getGuests, getMutualPairs } from "@/lib/queries";
 
@@ -43,6 +44,14 @@ async function AdminContent() {
             <section className="card space-y-3">
                 <h2 className="font-display text-3xl font-bold text-pine">The draw</h2>
                 <GeneratePanel drawn={drawn} pairCount={pairs.length} guestCount={guests.length} />
+            </section>
+
+            <section className="card space-y-3 !border-berry/40">
+                <h2 className="font-display text-3xl font-bold text-berry">Start over</h2>
+                <p className="text-sm text-ink/70">
+                    Clears every guest and every match, and reopens registration.
+                </p>
+                <ResetEverything />
             </section>
         </div>
     );
