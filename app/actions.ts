@@ -7,6 +7,7 @@ import { isAdmin, loginAdmin } from "@/lib/auth";
 import { buildAssignments } from "@/lib/sattolo";
 import {
     getAssignmentCount,
+    getRevealTotal,
     getGuests,
     getMutualPairs,
     getRevealIndex,
@@ -110,7 +111,7 @@ export async function generateAssignments(): Promise<FormState> {
 
     revalidatePath("/admin");
     revalidatePath("/reveal");
-    return { ok: true, message: `Names drawn! ${result.length} pairs are ready for the reveal. 🎁` };
+    return { ok: true, message: `Names drawn for ${guests.length} guests! 🎁` };
 }
 
 export async function resetAssignments() {
@@ -125,9 +126,24 @@ export async function resetAssignments() {
     revalidatePath("/reveal");
 }
 
+export async function resetEverything() {
+    await requireAdmin();
+    await ensureSchema();
+    await sql.transaction([
+        sql`DELETE FROM assignments`,
+        sql`DELETE FROM mutual_pairs`,
+        sql`DELETE FROM guests`,
+        sql`INSERT INTO settings (key, value) VALUES ('reveal_index', '0')
+        ON CONFLICT (key) DO UPDATE SET value = '0'`,
+    ]);
+    revalidatePath("/");
+    revalidatePath("/admin");
+    revalidatePath("/reveal");
+}
+
 export async function stepReveal(delta: 1 | -1) {
     await requireAdmin();
-    const [total, current] = await Promise.all([getAssignmentCount(), getRevealIndex()]);
+    const [total, current] = await Promise.all([getRevealTotal(), getRevealIndex()]);
     const next = Math.min(total, Math.max(0, current + delta));
     await sql`INSERT INTO settings (key, value) VALUES ('reveal_index', ${String(next)})
             ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
