@@ -4,12 +4,12 @@ import RevealStage from "@/components/RevealStage";
 import RevealControls from "@/components/RevealControls";
 import AutoRefresh from "@/components/AutoRefresh";
 import { isAdmin } from "@/lib/auth";
-import { getAssignmentCount, getPairAt, getRevealIndex } from "@/lib/queries";
+import { getRevealTotal, getPairAt, getRevealIndex } from "@/lib/queries";
 
 async function RevealContent() {
     const [admin, total, index] = await Promise.all([
         isAdmin(),
-        getAssignmentCount(),
+        getRevealTotal(),
         getRevealIndex(),
     ]);
     const pair = total > 0 && index > 0 ? await getPairAt(index) : null;
