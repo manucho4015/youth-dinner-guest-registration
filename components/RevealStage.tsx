@@ -15,15 +15,17 @@ export default function RevealStage({ index, total, pair }: Props) {
     return (
         <div key={index} className="reveal-pop card px-6 py-12 text-center">
             <p className="text-sm font-semibold text-ink/60">
-                Pair {index} of {total}
+                {index} of {total}
             </p>
             <p className="mt-6 break-words font-display text-5xl font-bold text-berry sm:text-7xl">
                 {pair.giver}
             </p>
             <p className="my-5 text-4xl" aria-hidden>
-                🎁
+                {pair.mutual ? "🎁 ⇄ 🎁" : "🎁"}
             </p>
-            <p className="text-sm font-semibold text-ink/60">is gifting</p>
+            <p className="text-sm font-semibold text-ink/60">
+                {pair.mutual ? "are gifting each other" : "is gifting"}
+            </p>
             <p className="mt-2 break-words font-display text-5xl font-bold text-pine sm:text-7xl">
                 {pair.receiver}
             </p>
